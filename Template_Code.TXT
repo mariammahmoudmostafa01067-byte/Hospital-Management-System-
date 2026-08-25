@@ -142,7 +142,7 @@ public:
 // =====================================================================
 // Implement getDepartment()
 // =====================================================================
- 
+
 string Doctor::getDepartment() {
     switch (department) {
         case CARDIOLOGY:  return "Cardiology";
@@ -154,41 +154,40 @@ string Doctor::getDepartment() {
         default:          return "General";
     }
 }
- 
+
 // =====================================================================
 // Implement EmergencyCase constructor
 // =====================================================================
- 
+
 EmergencyCase::EmergencyCase(int pid, int s) {
     patientId = pid;
     severity = s;
 }
- 
+
 // =====================================================================
 // Implement EmergencyCase::getPatientId()
 // =====================================================================
- 
+
 int EmergencyCase::getPatientId() const {
     return patientId;
 }
- 
+
 // =====================================================================
 // Implement EmergencyCase::getSeverity()
 // =====================================================================
- 
+
 int EmergencyCase::getSeverity() const {
     return severity;
 }
- 
+
 // =====================================================================
 // Implement EmergencyCase::operator<
 // =====================================================================
 
- 
 bool EmergencyCase::operator<(const EmergencyCase& other) const {
     return severity < other.severity;
 }
- 
+
 // =====================================================================
 // Implement Patient constructor
 // =====================================================================
@@ -201,22 +200,21 @@ Patient::Patient(int pid, string n, int a, string c) {
     isAdmitted = false;
     bill = 0;
 }
- 
+
 // =====================================================================
 // Implement Patient::admitPatient()
 // =====================================================================
 
- 
 void Patient::admitPatient(RoomType type) {
     if (isAdmitted) {
         cout << "Patient is already admitted." << endl;
         return;
     }
- 
+
     isAdmitted = true;
     roomType = type;
     addMedicalRecord("Patient admitted to hospital");
- 
+
     switch (type) {
         case GENERAL_WARD:
             bill += 500;
@@ -232,7 +230,7 @@ void Patient::admitPatient(RoomType type) {
             break;
     }
 }
- 
+
 // =====================================================================
 // Implement Patient::dischargePatient()
 // =====================================================================
@@ -242,42 +240,133 @@ void Patient::dischargePatient() {
         cout << "Patient is not currently admitted." << endl;
         return;
     }
- 
+
     isAdmitted = false;
     addMedicalRecord("Patient discharged from hospital");
 }
- 
+
 // =====================================================================
 // Implement Patient::addMedicalRecord()
 // =====================================================================
 
- 
 void Patient::addMedicalRecord(string record) {
     medicalHistory.push(record);
 }
- 
+
 // =====================================================================
 // Implement Patient::displayHistory()
 // =====================================================================
 
- 
 void Patient::displayHistory() {
     cout << "Medical History for " << name << " (ID: " << id << "):" << endl;
- 
+
     stack<string> temp = medicalHistory;
- 
+
     if (temp.empty()) {
         cout << "No medical history available." << endl;
         return;
     }
- 
+
     while (!temp.empty()) {
         cout << "- " << temp.top() << endl;
         temp.pop();
     }
 }
- 
-// ========== HOSPITAL CLASS ========== //
+
+
+
+void Patient::requestTest(string testName) {
+    testQueue.push(testName);
+    addMedicalRecord("Test requested: " + testName);
+}
+
+string Patient::performTest() {
+    if (testQueue.empty()) {
+        return "No tests pending";
+    }
+
+    string testName = testQueue.front();
+    testQueue.pop();
+
+    addMedicalRecord("Test performed: " + testName);
+    bill += 300;
+
+    return testName;
+}
+
+void Patient::displayPendingTests() {
+    cout << "Pending Tests:" << endl;
+
+    if (testQueue.empty()) {
+        cout << "No pending tests." << endl;
+        return;
+    }
+
+    queue<string> temp = testQueue;
+    while (!temp.empty()) {
+        cout << "- " << temp.front() << endl;
+        temp.pop();
+    }
+}
+
+void Patient::addPrescription(string medicine) {
+    prescriptions.push_back(medicine);
+    addMedicalRecord("Prescription added: " + medicine);
+    bill += 100;
+}
+
+void Patient::displayPrescriptions() {
+    if (prescriptions.empty()) {
+        cout << "No prescriptions." << endl;
+        return;
+    }
+
+    cout << "Prescriptions:" << endl;
+    for (const string &med : prescriptions) {
+        cout << "- " << med << endl;
+    }
+}
+
+void Patient::addBill(double amount) {
+    bill += amount;
+}
+
+double Patient::getBill() {
+    return bill;
+}
+
+void Patient::displayBill() {
+    cout << "========== PATIENT BILL ==========" << endl;
+    cout << "Patient ID: " << id << endl;
+    cout << "Patient Name: " << name << endl;
+    cout << "Total Bill: $" << bill << endl;
+    cout << "==================================" << endl;
+}
+
+int Patient::getId() {
+    return id;
+}
+
+string Patient::getName() {
+    return name;
+}
+
+bool Patient::getAdmissionStatus() {
+    return isAdmitted;
+}
+
+int Patient::getAge() {
+    return age;
+}
+
+string Patient::getContact() {
+    return contact;
+}
+
+RoomType Patient::getRoomType() {
+    return roomType;
+}
+
 class Hospital {
 private:
 
