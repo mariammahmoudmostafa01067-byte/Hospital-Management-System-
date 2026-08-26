@@ -61,24 +61,28 @@ private:
 
 public:
     // Constructor
-    Patient(int pid, string n, int a, string c);
+    Patient(int pid, string n, int a, string c) {
+    id = pid;
+    name = n;
+    age = a;
+    contact = c;
+    isAdmitted = false;
+    bill = 0.0;
+}
+    int getId() { return id; }
+    string getName() { return name; }
+    int getAge() { return age; }
+    string getContact() { return contact; }
+    bool getAdmissionStatus() { return isAdmitted; }
 
     // ========== ORIGINAL FEATURES ========== //
 
     void admitPatient(RoomType type);
-    void dischargePatient();
-
-    void addMedicalRecord(string record);
-
-    void requestTest(string testName);
-    string performTest();
-
-    void displayHistory();
-
-    int getId();
-    string getName();
-
-    bool getAdmissionStatus();
+    void dischargePatient ();
+    void addMedicalRecord (string record); void requestTest(string testName); string performTest(); void displayHistory ();
+    void displayPendingTests ();
+    void addPrescription(string medicine); void displayPrescriptions (); void addBill (double amount); double getBill); void displayBill);
+｝；
 
 
     // ========== NEW FEATURES ========== //
@@ -114,17 +118,62 @@ private:
 
 public:
     // Constructor
-    Doctor(int did, string n, Department d);
+   Doctor(int did, string n, Department d) {
+    id = did;
+    name = n;
+    department = d;
+}
 
     // ========== ORIGINAL FEATURES ========== //
 
-    void addAppointment(int patientId);
-    int seePatient();
+    void addAppointment(int patientId) {
+    appointmentQueue.push(patientId);
+}
 
-    int getId();
-    string getName();
-    string getDepartment();
+int seePatient() {
+    if (appointmentQueue.empty()) return -1;
+    int nextPatientId = appointmentQueue.front();
+    appointmentQueue.pop();
+    return nextPatientId;
+}
 
+void cancelAppointment(int patientId) {
+    if (appointmentQueue.empty()) {
+        cout << "No appointments available." << endl;
+        return;
+    }
+    queue<int> tempQueue;
+    bool found = false;
+    while (!appointmentQueue.empty()) {
+        int current = appointmentQueue.front();
+        appointmentQueue.pop();
+        if (current == patientId && !found) {
+            found = true;
+        } else {
+            tempQueue.push(current);
+        }
+    }
+    appointmentQueue = tempQueue;
+    if (found) cout << "Appointment cancelled successfully." << endl;
+    else cout << "Appointment not found." << endl;
+}
+
+void displayAppointments() {
+    if (appointmentQueue.empty()) {
+        cout << "No appointments." << endl;
+        return;
+    }
+    cout << "Appointment Queue:" << endl;
+    queue<int> tempQueue = appointmentQueue;
+    while (!tempQueue.empty()) {
+        cout << "  Patient ID: " << tempQueue.front() << endl;
+        tempQueue.pop();
+    }
+}
+
+int getId() { return id; }
+string getName() { return name; }
+int getAppointmentCount() { return appointmentQueue.size(); }
 
     // ========== NEW FEATURES ========== //
 
@@ -489,23 +538,37 @@ private:
 public:
 
     // Constructor
-    Hospital();
+    Hospital() {
+        patientCounter = 1;
+        doctorCounter = 1;
+        generalRooms = 20;
+        icuRooms = 5;
+        privateRooms = 10;
+        semiPrivateRooms = 10;
+    }
 
 
     // =====================================================
     // ORIGINAL FEATURES
     // ===================================================== //
 
-    int registerPatient(
-        string name,
-        int age,
-        string contact
-    );
+    
+        int registerPatient(string name, int age, string contact) {
+        Patient newPatient(patientCounter, name, age, contact);
+        patients.push_back(newPatient);
+        int assignedId = patientCounter;
+        patientCounter++;
+       return assignedId;
+}
+    
 
-    int addDoctor(
-        string name,
-        Department dept
-    );
+        int addDoctor(string name, Department dept) {
+         Doctor newDoctor(doctorCounter, name, dept);
+         doctors.push_back(newDoctor);
+         int assignedId = doctorCounter;
+         doctorCounter++;
+         return assignedId;
+}
 
     void admitPatient(
         int patientId,
@@ -518,10 +581,22 @@ public:
 
     int handleEmergency();
 
-    void bookAppointment(
-        int doctorId,
-        int patientId
-    );
+     void bookAppointment(int doctorId, int patientId) {
+    Doctor* doc = findDoctor(doctorId);
+    Patient* pat = findPatient(patientId);
+
+    if (doc == nullptr) {
+        cout << "Doctor with ID " << doctorId << " not found." << endl;
+        return;
+    }
+    if (pat == nullptr) {
+        cout << "Patient with ID " << patientId << " not found." << endl;
+        return;
+    }
+
+    doc->addAppointment(patientId);
+    cout << "Appointment booked for patient " << patientId << " with doctor " << doctorId << endl;
+}
 
     void displayPatientInfo(
         int patientId
