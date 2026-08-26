@@ -738,7 +738,7 @@ public:
 
     void addPriorityEmergency(int patientId, int severity)
     {
-        if (findpatient(patientId) == nullptr){
+        if (findPatient(patientId) == nullptr){
           cout << "Patient with ID " << patientId << "not found." << endl;
           return;
         }
@@ -746,7 +746,7 @@ public:
             cout << "Invalid severity level. Must be between 1 and 5." << endl;
             return;
         }
-        PriorityEmergencyQueue.push(EmergencyCase(patientId, severity));
+        priorityEmergencyQueue.push(EmergencyCase(patientId, severity));
         cout << "Emergency add with severity " << severity << endl;
 
     }
@@ -764,8 +764,8 @@ public:
             return -1;
         }
 
-        EmergencyCase highestUrgency = PriorityEmergencyQueue.top();
-        PriorityEmergencyQueue.pop();
+        EmergencyCase highestUrgency = priorityEmergencyQueue.top();
+        priorityEmergencyQueue.pop();
 
         int patientId = highestUrgency.getPatientId();
         int severity = highestUrgency.getSeverity();
@@ -791,7 +791,7 @@ public:
         case PRIVATE_ROOM:
             return privateRooms > 0;
         case SEMI_PRIVATE:
-            return semiprivateRooms > 0;
+            return semiPrivateRooms > 0;
         default:
             return false;
         }
@@ -806,12 +806,12 @@ public:
 
     void displayRoomStatus()
     {
-       cout << "========ROOM STATUS========" << endl;
+       cout << "=========ROOM STATUS=========" << endl;
        cout << "General Ward: " << generalRooms << endl;
        cout <<"ICU: "<< icuRooms << endl;
        cout << "Private Rooms: " << privateRooms << endl;
        cout << "Semi Private Rooms: " << semiPrivateRooms << endl;
-       cout << "===========================" << endl;
+       cout << "=============================" << endl;
     }
 
 
