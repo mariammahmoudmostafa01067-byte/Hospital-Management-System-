@@ -155,6 +155,100 @@ string Doctor::getDepartment() {
     }
 }
 
+Doctor::Doctor(int did, string n, Department d)
+{
+    id = did;
+    name = n;
+    department = d;
+}
+
+void Doctor::addAppointment(int patientId)
+{
+    appointmentQueue.push(patientId);
+}
+
+int Doctor::seePatient()
+{
+    if (appointmentQueue.empty())
+    {
+        return -1;
+    }
+    int patientId = appointmentQueue.front();
+    appointmentQueue.pop();
+    return patientId;
+}
+
+void Doctor::cancelAppointment(int patientId)
+{
+    if (appointmentQueue.empty())
+    {
+        cout << "No appointments available." << endl;
+        return;
+    }
+
+    queue<int> tempQueue;
+    bool found = false;
+
+    while (!appointmentQueue.empty())
+    {
+        int currentId = appointmentQueue.front();
+        appointmentQueue.pop();
+
+        if (currentId == patientId && !found)
+        {
+            found = true;
+        }
+        else
+        {
+            tempQueue.push(currentId);
+        }
+    }
+
+    appointmentQueue = tempQueue;
+
+    if (found)
+    {
+        cout << "Appointment cancelled successfully." << endl;
+    }
+    else
+    {
+        cout << "Appointment not found." << endl;
+    }
+}
+
+void Doctor::displayAppointments()
+{
+    if (appointmentQueue.empty())
+    {
+        cout << "No appointments." << endl;
+        return;
+    }
+
+    cout << "Appointment Queue:" << endl;
+
+    queue<int> temp = appointmentQueue;
+    while (!temp.empty())
+    {
+        cout << "- Patient ID: " << temp.front() << endl;
+        temp.pop();
+    }
+}
+
+int Doctor::getId()
+{
+    return id;
+}
+
+string Doctor::getName()
+{
+    return name;
+}
+
+int Doctor::getAppointmentCount()
+{
+    return appointmentQueue.size();
+}
+
 // =====================================================================
 // Implement EmergencyCase constructor
 // =====================================================================
