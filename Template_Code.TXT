@@ -1202,12 +1202,169 @@ void Hospital::displayPatientBill(int patientId) {
 
 // #####################################################################
 // PERSON 6 — Search, Reports & Integration
-// NOT YET IMPLEMENTED — this is not Person 1–5's scope.
-// The methods below are still just declarations inside the Hospital
-// class (findPatient, findDoctor, searchPatientByName,
-// displayPatientInfo, displayDoctorInfo, displayAllPatients,
-// displayAllDoctors, displayStatistics). Person 6 adds their bodies
-// here once they start their part.
+Patient* Hospital::findPatient(int patientId)
+{
+    for (int i = 0; i < patients.size(); i++)
+    {
+        if (patients[i].getId() == patientId)
+        {
+            return &patients[i];
+        }
+    }
+    return nullptr;
+}
+
+Doctor* Hospital::findDoctor(int doctorId)
+{
+    for (int i = 0; i < doctors.size(); i++)
+    {
+        if (doctors[i].getId() == doctorId)
+        {
+            return &doctors[i];
+        }
+    }
+    return nullptr;
+}
+
+void Hospital::searchPatientByName(string name)
+{
+    bool found = false;
+
+    for (int i = 0; i < patients.size(); i++)
+    {
+        if (patients[i].getName() == name)
+        {
+            cout << "Patient Found!" << endl;
+            cout << "ID: " << patients[i].getId() << endl;
+            cout << "Name: " << patients[i].getName() << endl;
+            cout << "Age: " << patients[i].getAge() << endl;
+            cout << "Contact: " << patients[i].getContact() << endl;
+
+            found = true;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "Patient not found." << endl;
+    }
+}
+
+void Hospital::displayPatientInfo(int patientId)
+{
+    Patient* patient = findPatient(patientId);
+
+    if (patient == nullptr)
+    {
+        cout << "Patient not found." << endl;
+        return;
+    }
+
+    cout << "\n===== PATIENT INFO =====" << endl;
+    cout << "ID: " << patient->getId() << endl;
+    cout << "Name: " << patient->getName() << endl;
+    cout << "Age: " << patient->getAge() << endl;
+    cout << "Contact: " << patient->getContact() << endl;
+
+    if (patient->getAdmissionStatus())
+        cout << "Status: Admitted" << endl;
+    else
+        cout << "Status: Not Admitted" << endl;
+
+    cout << "Current Bill: $" << patient->getBill() << endl;
+}
+
+void Hospital::displayDoctorInfo(int doctorId)
+{
+    Doctor* doctor = findDoctor(doctorId);
+
+    if (doctor == nullptr)
+    {
+        cout << "Doctor not found." << endl;
+        return;
+    }
+
+    cout << "\n===== DOCTOR INFO =====" << endl;
+    cout << "ID: " << doctor->getId() << endl;
+    cout << "Name: " << doctor->getName() << endl;
+    cout << "Waiting Patients: "
+         << doctor->getAppointmentCount() << endl;
+}
+
+void Hospital::displayAllPatients()
+{
+    cout << "\n===== ALL PATIENTS =====" << endl;
+
+    if (patients.empty())
+    {
+        cout << "No patients registered." << endl;
+        return;
+    }
+
+    for (int i = 0; i < patients.size(); i++)
+    {
+        cout << "ID: " << patients[i].getId()
+             << " | Name: " << patients[i].getName()
+             << " | Age: " << patients[i].getAge()
+             << endl;
+    }
+}
+
+void Hospital::displayAllDoctors()
+{
+    cout << "\n===== ALL DOCTORS =====" << endl;
+
+    if (doctors.empty())
+    {
+        cout << "No doctors registered." << endl;
+        return;
+    }
+
+    for (int i = 0; i < doctors.size(); i++)
+    {
+        cout << "ID: " << doctors[i].getId()
+             << " | Name: " << doctors[i].getName()
+             << " | Waiting Patients: "
+             << doctors[i].getAppointmentCount()
+             << endl;
+    }
+}
+
+void Hospital::displayStatistics()
+{
+    cout << "\n===== HOSPITAL STATISTICS =====" << endl;
+
+    cout << "Total Patients: "
+         << patients.size() << endl;
+
+    cout << "Total Doctors: "
+         << doctors.size() << endl;
+
+    int admittedCount = 0;
+
+    for (int i = 0; i < patients.size(); i++)
+    {
+        if (patients[i].getAdmissionStatus())
+        {
+            admittedCount++;
+        }
+    }
+
+    cout << "Admitted Patients: "
+         << admittedCount << endl;
+
+    cout << "Available General Rooms: "
+         << generalRooms << endl;
+
+    cout << "Available ICU Rooms: "
+         << icuRooms << endl;
+
+    cout << "Available Private Rooms: "
+         << privateRooms << endl;
+
+    cout << "Available Semi-Private Rooms: "
+         << semiPrivateRooms << endl;
+}
 // #####################################################################
 
 
