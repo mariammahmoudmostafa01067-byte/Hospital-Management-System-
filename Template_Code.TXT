@@ -3,7 +3,7 @@
 #include <vector>
 #include <stack>
 #include <queue>
-using namespace std;
+using namespace std; 
 
 // ========== ENUMERATIONS ========== //
 enum Department {
@@ -64,28 +64,24 @@ private:
 
 public:
     // Constructor
-    Patient(int pid, string n, int a, string c) {
-    id = pid;
-    name = n;
-    age = a;
-    contact = c;
-    isAdmitted = false;
-    bill = 0.0;
-}
-    int getId() { return id; }
-    string getName() { return name; }
-    int getAge() { return age; }
-    string getContact() { return contact; }
-    bool getAdmissionStatus() { return isAdmitted; }
+    Patient(int pid, string n, int a, string c);
 
     // ========== ORIGINAL FEATURES ========== //
 
     void admitPatient(RoomType type);
-    void dischargePatient ();
-    void addMedicalRecord (string record); void requestTest(string testName); string performTest(); void displayHistory ();
-    void displayPendingTests ();
-    void addPrescription(string medicine); void displayPrescriptions (); void addBill (double amount); double getBill); void displayBill);
-｝；
+    void dischargePatient();
+
+    void addMedicalRecord(string record);
+
+    void requestTest(string testName);
+    string performTest();
+
+    void displayHistory();
+
+    int getId();
+    string getName();
+
+    bool getAdmissionStatus();
 
 
     // ========== NEW FEATURES ========== //
@@ -123,62 +119,17 @@ private:
 
 public:
     // Constructor
-   Doctor(int did, string n, Department d) {
-    id = did;
-    name = n;
-    department = d;
-}
+    Doctor(int did, string n, Department d);
 
     // ========== ORIGINAL FEATURES ========== //
 
-    void addAppointment(int patientId) {
-    appointmentQueue.push(patientId);
-}
+    void addAppointment(int patientId);
+    int seePatient();
 
-int seePatient() {
-    if (appointmentQueue.empty()) return -1;
-    int nextPatientId = appointmentQueue.front();
-    appointmentQueue.pop();
-    return nextPatientId;
-}
+    int getId();
+    string getName();
+    string getDepartment();
 
-void cancelAppointment(int patientId) {
-    if (appointmentQueue.empty()) {
-        cout << "No appointments available." << endl;
-        return;
-    }
-    queue<int> tempQueue;
-    bool found = false;
-    while (!appointmentQueue.empty()) {
-        int current = appointmentQueue.front();
-        appointmentQueue.pop();
-        if (current == patientId && !found) {
-            found = true;
-        } else {
-            tempQueue.push(current);
-        }
-    }
-    appointmentQueue = tempQueue;
-    if (found) cout << "Appointment cancelled successfully." << endl;
-    else cout << "Appointment not found." << endl;
-}
-
-void displayAppointments() {
-    if (appointmentQueue.empty()) {
-        cout << "No appointments." << endl;
-        return;
-    }
-    cout << "Appointment Queue:" << endl;
-    queue<int> tempQueue = appointmentQueue;
-    while (!tempQueue.empty()) {
-        cout << "  Patient ID: " << tempQueue.front() << endl;
-        tempQueue.pop();
-    }
-}
-
-int getId() { return id; }
-string getName() { return name; }
-int getAppointmentCount() { return appointmentQueue.size(); }
 
     // ========== NEW FEATURES ========== //
 
@@ -211,100 +162,6 @@ string Doctor::getDepartment() {
         case GENERAL:     return "General";
         default:          return "General";
     }
-}
-
-Doctor::Doctor(int did, string n, Department d)
-{
-    id = did;
-    name = n;
-    department = d;
-}
-
-void Doctor::addAppointment(int patientId)
-{
-    appointmentQueue.push(patientId);
-}
-
-int Doctor::seePatient()
-{
-    if (appointmentQueue.empty())
-    {
-        return -1;
-    }
-    int patientId = appointmentQueue.front();
-    appointmentQueue.pop();
-    return patientId;
-}
-
-void Doctor::cancelAppointment(int patientId)
-{
-    if (appointmentQueue.empty())
-    {
-        cout << "No appointments available." << endl;
-        return;
-    }
-
-    queue<int> tempQueue;
-    bool found = false;
-
-    while (!appointmentQueue.empty())
-    {
-        int currentId = appointmentQueue.front();
-        appointmentQueue.pop();
-
-        if (currentId == patientId && !found)
-        {
-            found = true;
-        }
-        else
-        {
-            tempQueue.push(currentId);
-        }
-    }
-
-    appointmentQueue = tempQueue;
-
-    if (found)
-    {
-        cout << "Appointment cancelled successfully." << endl;
-    }
-    else
-    {
-        cout << "Appointment not found." << endl;
-    }
-}
-
-void Doctor::displayAppointments()
-{
-    if (appointmentQueue.empty())
-    {
-        cout << "No appointments." << endl;
-        return;
-    }
-
-    cout << "Appointment Queue:" << endl;
-
-    queue<int> temp = appointmentQueue;
-    while (!temp.empty())
-    {
-        cout << "- Patient ID: " << temp.front() << endl;
-        temp.pop();
-    }
-}
-
-int Doctor::getId()
-{
-    return id;
-}
-
-string Doctor::getName()
-{
-    return name;
-}
-
-int Doctor::getAppointmentCount()
-{
-    return appointmentQueue.size();
 }
 
 // =====================================================================
@@ -632,87 +489,39 @@ private:
 public:
 
     // Constructor
-    Hospital() {
-        patientCounter = 1;
-        doctorCounter = 1;
-        generalRooms = 20;
-        icuRooms = 5;
-        privateRooms = 10;
-        semiPrivateRooms = 10;
-    }
+    Hospital();
 
 
     // =====================================================
     // ORIGINAL FEATURES
     // ===================================================== //
 
+    int registerPatient(
+        string name,
+        int age,
+        string contact
+    );
 
-        int registerPatient(string name, int age, string contact) {
-        Patient newPatient(patientCounter, name, age, contact);
-        patients.push_back(newPatient);
-        int assignedId = patientCounter;
-        patientCounter++;
-       return assignedId;
-}
+    int addDoctor(
+        string name,
+        Department dept
+    );
 
+    void admitPatient(
+        int patientId,
+        RoomType type
+    );
 
-        int addDoctor(string name, Department dept) {
-         Doctor newDoctor(doctorCounter, name, dept);
-         doctors.push_back(newDoctor);
-         int assignedId = doctorCounter;
-         doctorCounter++;
-         return assignedId;
-}
+    void addEmergency(
+        int patientId
+    );
 
-    void admitPatient(int patientId, RoomType type)
-    {
-        Patient* patient = findPatient(patientId);
-        if (patient == nullptr){
-            cout << "Patient with ID " << patientId << "not found." << endl;
-            return;
-        }
-        if(!isRoomAvailable(type)){
-            cout << "No room available for this room type." << endl;
-            return;
-        }
-        patient->admitPatient(type);
-    }
+    int handleEmergency();
 
-    void addEmergency(int patientId)
-    {
-        emergencyQueue.push(patientId);
-
-    }
-
-    int handleEmergency()
-    {
-        if (emergencyQueue.empty())
-        {
-            cout << "No emergencies in queue." << endl;
-            return -1;
-        }
-        int patientId = emergencyQueue.front();
-        emergencyQueue.pop();
-        cout << "Handled emergency for patient: " << patientId <<endl;
-        return patientId;
-    }
-
-     void bookAppointment(int doctorId, int patientId) {
-    Doctor* doc = findDoctor(doctorId);
-    Patient* pat = findPatient(patientId);
-
-    if (doc == nullptr) {
-        cout << "Doctor with ID " << doctorId << " not found." << endl;
-        return;
-    }
-    if (pat == nullptr) {
-        cout << "Patient with ID " << patientId << " not found." << endl;
-        return;
-    }
-
-    doc->addAppointment(patientId);
-    cout << "Appointment booked for patient " << patientId << " with doctor " << doctorId << endl;
-}
+    void bookAppointment(
+        int doctorId,
+        int patientId
+    );
 
     void displayPatientInfo(
         int patientId
@@ -830,20 +639,10 @@ public:
     // Priority Emergency
     // ===================================================== //
 
-    void addPriorityEmergency(int patientId, int severity)
-    {
-        if (findPatient(patientId) == nullptr){
-          cout << "Patient with ID " << patientId << "not found." << endl;
-          return;
-        }
-        if(severity < 1 || severity > 5){
-            cout << "Invalid severity level. Must be between 1 and 5." << endl;
-            return;
-        }
-        priorityEmergencyQueue.push(EmergencyCase(patientId, severity));
-        cout << "Emergency add with severity " << severity << endl;
-
-    }
+    void addPriorityEmergency(
+        int patientId,
+        int severity
+    );
 
 
     // =====================================================
@@ -851,22 +650,7 @@ public:
     // Handle Priority Emergency
     // ===================================================== //
 
-    int handlePriorityEmergency()
-    {
-        if (PriorityEmergencyQueue.empty()){
-            cout << "No priority emergencies." << endl;
-            return -1;
-        }
-
-        EmergencyCase highestUrgency = priorityEmergencyQueue.top();
-        priorityEmergencyQueue.pop();
-
-        int patientId = highestUrgency.getPatientId();
-        int severity = highestUrgency.getSeverity();
-        cout << "Handling patient " << patientId << " with severity " << severity <<endl;
-        return patientId;
-
-    }
+    int handlePriorityEmergency();
 
 
     // =====================================================
@@ -874,23 +658,9 @@ public:
     // Room Availability
     // ===================================================== //
 
-    bool isRoomAvailable(RoomType type)
-    {
-        switch(type)
-        {
-        case GENERAL_WARD:
-            return generalRooms > 0;
-        case ICU:
-            return icuRooms > 0;
-        case PRIVATE_ROOM:
-            return privateRooms > 0;
-        case SEMI_PRIVATE:
-            return semiPrivateRooms > 0;
-        default:
-            return false;
-        }
-
-    }
+    bool isRoomAvailable(
+        RoomType type
+    );
 
 
     // =====================================================
@@ -898,15 +668,7 @@ public:
     // Display Room Status
     // ===================================================== //
 
-    void displayRoomStatus()
-    {
-       cout << "=========ROOM STATUS=========" << endl;
-       cout << "General Ward: " << generalRooms << endl;
-       cout <<"ICU: "<< icuRooms << endl;
-       cout << "Private Rooms: " << privateRooms << endl;
-       cout << "Semi Private Rooms: " << semiPrivateRooms << endl;
-       cout << "=============================" << endl;
-    }
+    void displayRoomStatus();
 
 
     // =====================================================
@@ -1202,170 +964,110 @@ void Hospital::displayPatientBill(int patientId) {
 
 // #####################################################################
 // PERSON 6 — Search, Reports & Integration
-Patient* Hospital::findPatient(int patientId)
-{
-    for (int i = 0; i < patients.size(); i++)
-    {
-        if (patients[i].getId() == patientId)
-        {
-            return &patients[i];
+// #####################################################################
+
+Patient* Hospital::findPatient(int patientId) {
+    for (Patient &p : patients) {
+        if (p.getId() == patientId) {
+            return &p;
         }
     }
     return nullptr;
 }
 
-Doctor* Hospital::findDoctor(int doctorId)
-{
-    for (int i = 0; i < doctors.size(); i++)
-    {
-        if (doctors[i].getId() == doctorId)
-        {
-            return &doctors[i];
+Doctor* Hospital::findDoctor(int doctorId) {
+    for (Doctor &d : doctors) {
+        if (d.getId() == doctorId) {
+            return &d;
         }
     }
     return nullptr;
 }
 
-void Hospital::searchPatientByName(string name)
-{
+void Hospital::searchPatientByName(string name) {
     bool found = false;
-
-    for (int i = 0; i < patients.size(); i++)
-    {
-        if (patients[i].getName() == name)
-        {
-            cout << "Patient Found!" << endl;
-            cout << "ID: " << patients[i].getId() << endl;
-            cout << "Name: " << patients[i].getName() << endl;
-            cout << "Age: " << patients[i].getAge() << endl;
-            cout << "Contact: " << patients[i].getContact() << endl;
-
+    for (Patient &p : patients) {
+        if (p.getName() == name) {
+            cout << "Patient Found:" << endl;
+            cout << "ID: " << p.getId() << endl;
+            cout << "Name: " << p.getName() << endl;
+            cout << "Age: " << p.getAge() << endl;
+            cout << "Contact: " << p.getContact() << endl;
             found = true;
         }
     }
-
-    if (!found)
-    {
-        cout << "Patient not found." << endl;
+    if (!found) {
+        cout << "No patient found with that name." << endl;
     }
 }
 
-void Hospital::displayPatientInfo(int patientId)
-{
+void Hospital::displayPatientInfo(int patientId) {
     Patient* patient = findPatient(patientId);
-
-    if (patient == nullptr)
-    {
-        cout << "Patient not found." << endl;
+    if (patient == nullptr) {
+        cout << "Patient with ID " << patientId << " not found." << endl;
         return;
     }
-
-    cout << "\n===== PATIENT INFO =====" << endl;
+    cout << "Patient Information:" << endl;
     cout << "ID: " << patient->getId() << endl;
     cout << "Name: " << patient->getName() << endl;
-    cout << "Age: " << patient->getAge() << endl;
-    cout << "Contact: " << patient->getContact() << endl;
-
-    if (patient->getAdmissionStatus())
-        cout << "Status: Admitted" << endl;
-    else
-        cout << "Status: Not Admitted" << endl;
-
-    cout << "Current Bill: $" << patient->getBill() << endl;
+    cout << "Admission Status: "
+         << (patient->getAdmissionStatus() ? "Admitted" : "Not Admitted")
+         << endl;
+    patient->displayHistory();
 }
 
-void Hospital::displayDoctorInfo(int doctorId)
-{
+void Hospital::displayDoctorInfo(int doctorId) {
     Doctor* doctor = findDoctor(doctorId);
-
-    if (doctor == nullptr)
-    {
-        cout << "Doctor not found." << endl;
+    if (doctor == nullptr) {
+        cout << "Doctor with ID " << doctorId << " not found." << endl;
         return;
     }
-
-    cout << "\n===== DOCTOR INFO =====" << endl;
+    cout << "Doctor Information:" << endl;
     cout << "ID: " << doctor->getId() << endl;
     cout << "Name: " << doctor->getName() << endl;
-    cout << "Waiting Patients: "
-         << doctor->getAppointmentCount() << endl;
+    cout << "Department: " << doctor->getDepartment() << endl;
 }
 
-void Hospital::displayAllPatients()
-{
-    cout << "\n===== ALL PATIENTS =====" << endl;
-
-    if (patients.empty())
-    {
-        cout << "No patients registered." << endl;
-        return;
-    }
-
-    for (int i = 0; i < patients.size(); i++)
-    {
-        cout << "ID: " << patients[i].getId()
-             << " | Name: " << patients[i].getName()
-             << " | Age: " << patients[i].getAge()
+void Hospital::displayAllPatients() {
+    cout << "========== ALL PATIENTS ==========" << endl;
+    for (Patient &p : patients) {
+        cout << "ID: " << p.getId()
+             << " | Name: " << p.getName()
+             << " | Age: " << p.getAge()
+             << " | Status: " << (p.getAdmissionStatus() ? "Admitted" : "Not Admitted")
              << endl;
     }
 }
 
-void Hospital::displayAllDoctors()
-{
-    cout << "\n===== ALL DOCTORS =====" << endl;
-
-    if (doctors.empty())
-    {
-        cout << "No doctors registered." << endl;
-        return;
-    }
-
-    for (int i = 0; i < doctors.size(); i++)
-    {
-        cout << "ID: " << doctors[i].getId()
-             << " | Name: " << doctors[i].getName()
-             << " | Waiting Patients: "
-             << doctors[i].getAppointmentCount()
+void Hospital::displayAllDoctors() {
+    cout << "========== ALL DOCTORS ==========" << endl;
+    for (Doctor &d : doctors) {
+        cout << "ID: " << d.getId()
+             << " | Name: " << d.getName()
+             << " | Department: " << d.getDepartment()
+             << " | Appointments: " << d.getAppointmentCount()
              << endl;
     }
 }
 
-void Hospital::displayStatistics()
-{
-    cout << "\n===== HOSPITAL STATISTICS =====" << endl;
-
-    cout << "Total Patients: "
-         << patients.size() << endl;
-
-    cout << "Total Doctors: "
-         << doctors.size() << endl;
-
+void Hospital::displayStatistics() {
     int admittedCount = 0;
-
-    for (int i = 0; i < patients.size(); i++)
-    {
-        if (patients[i].getAdmissionStatus())
-        {
+    double totalBills = 0;
+    for (Patient &p : patients) {
+        if (p.getAdmissionStatus()) {
             admittedCount++;
         }
+        totalBills += p.getBill();
     }
-
-    cout << "Admitted Patients: "
-         << admittedCount << endl;
-
-    cout << "Available General Rooms: "
-         << generalRooms << endl;
-
-    cout << "Available ICU Rooms: "
-         << icuRooms << endl;
-
-    cout << "Available Private Rooms: "
-         << privateRooms << endl;
-
-    cout << "Available Semi-Private Rooms: "
-         << semiPrivateRooms << endl;
+    cout << "========== HOSPITAL STATISTICS ==========" << endl;
+    cout << "Total Patients: " << patients.size() << endl;
+    cout << "Total Doctors: " << doctors.size() << endl;
+    cout << "Admitted Patients: " << admittedCount << endl;
+    cout << "Waiting Emergencies: " << emergencyQueue.size() << endl;
+    cout << "Priority Emergencies: " << priorityEmergencyQueue.size() << endl;
+    cout << "Total Generated Bills: $" << totalBills << endl;
+    cout << "=========================================" << endl;
 }
-// #####################################################################
 
 
 // ========== MAIN PROGRAM ========== //
